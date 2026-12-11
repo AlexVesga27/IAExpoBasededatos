@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram id="iaexpo-tercera-entrega-chen" name="IAExpo - Modelo Chen (14 Tablas)">
-    <mxGraphModel dx="4625" dy="3906" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4200" pageHeight="3200" math="0" shadow="0">
+    <mxGraphModel dx="1542" dy="1302" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4200" pageHeight="3200" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -116,19 +116,19 @@
           <mxGeometry height="60" width="140" x="1510" y="1270" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_0" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="&lt;u&gt;id_sesion&lt;/u&gt;" vertex="1">
-          <mxGeometry height="40" width="115" x="1317.5" y="1145" as="geometry" />
+          <mxGeometry height="40" width="115" x="1374.5" y="1105" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_0" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_0" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="fecha_inicio" vertex="1">
-          <mxGeometry height="40" width="142" x="1274" y="1212" as="geometry" />
+          <mxGeometry height="40" width="142" x="1287.5" y="1172" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_1" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_1" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="fecha_fin" vertex="1">
-          <mxGeometry height="40" width="115" x="1287.5" y="1280" as="geometry" />
+          <mxGeometry height="40" width="115" x="1294" y="1222" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_2" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_2" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -158,19 +158,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="id_instancia" vertex="1">
-          <mxGeometry height="40" width="142" x="1749" y="1352" as="geometry" />
+          <mxGeometry height="40" width="142" x="1735.5" y="1388" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_7" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="version" vertex="1">
-          <mxGeometry height="40" width="97" x="1721.5" y="1415" as="geometry" />
+          <mxGeometry height="40" width="97" x="1644" y="1415" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_8" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_8" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_sesion_9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="duracion_exacta" vertex="1">
-          <mxGeometry height="40" width="169" x="1545.5" y="1130" as="geometry" />
+          <mxGeometry height="40" width="169" x="1628" y="1077" as="geometry" />
         </mxCell>
         <mxCell id="lin_sesion_9" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_sesion_9" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -206,13 +206,13 @@
           <mxGeometry height="60" width="160" x="1370" y="2010" as="geometry" />
         </mxCell>
         <mxCell id="atr_transcripcion_0" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="&lt;u&gt;id_transcripcion&lt;/u&gt;" vertex="1">
-          <mxGeometry height="40" width="178" x="1116" y="1885" as="geometry" />
+          <mxGeometry height="40" width="178" x="1066.5" y="1905" as="geometry" />
         </mxCell>
         <mxCell id="lin_transcripcion_0" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_transcripcion_0" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_transcripcion_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="texto_completo" vertex="1">
-          <mxGeometry height="40" width="160" x="1110" y="1952" as="geometry" />
+          <mxGeometry height="40" width="160" x="1084.5" y="1980" as="geometry" />
         </mxCell>
         <mxCell id="lin_transcripcion_1" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_transcripcion_1" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -248,19 +248,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_transcripcion_7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="estado" vertex="1">
-          <mxGeometry height="40" width="96" x="1647" y="2088" as="geometry" />
+          <mxGeometry height="40" width="96" x="1650" y="2120" as="geometry" />
         </mxCell>
         <mxCell id="lin_transcripcion_7" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_transcripcion_7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_transcripcion_8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="version" vertex="1">
-          <mxGeometry height="40" width="97" x="1616.5" y="2155" as="geometry" />
+          <mxGeometry height="40" width="97" x="1620" y="2175" as="geometry" />
         </mxCell>
         <mxCell id="lin_transcripcion_8" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_transcripcion_8" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_transcripcion_9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="duracion_audio_segundos" vertex="1">
-          <mxGeometry height="40" width="241" x="1514.5" y="2220" as="geometry" />
+          <mxGeometry height="40" width="241" x="1489.5" y="2240" as="geometry" />
         </mxCell>
         <mxCell id="lin_transcripcion_9" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_transcripcion_9" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -554,7 +554,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="atr_evaluacion_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#62788a;fontSize=14;" value="version_transcripcion_fuente" vertex="1">
-          <mxGeometry height="40" width="286" x="3037" y="1328" as="geometry" />
+          <mxGeometry height="40" width="286" x="3080" y="1298" as="geometry" />
         </mxCell>
         <mxCell id="lin_evaluacion_3" edge="1" parent="1" source="evaluacion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;strokeWidth=1.5;strokeColor=#333333;" target="atr_evaluacion_3" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -746,7 +746,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_registra_met" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f7eedb;strokeColor=#916933;strokeWidth=2;fontSize=15;fontStyle=1;" value="Registra" vertex="1">
-          <mxGeometry height="76" width="130" x="1915" y="1692" as="geometry" />
+          <mxGeometry height="76" width="130" x="2385" y="1455" as="geometry" />
         </mxCell>
         <mxCell id="e_regmet_a" edge="1" parent="1" source="sesion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;jumpStyle=gap;jumpSize=9;fontSize=14;strokeWidth=2;strokeColor=#000000;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontStyle=1;" target="rel_registra_met" value="(0,*)">
           <mxGeometry relative="1" as="geometry" />
@@ -755,13 +755,13 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_alimenta" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f7eedb;strokeColor=#916933;strokeWidth=2;fontSize=15;fontStyle=1;" value="Alimenta" vertex="1">
-          <mxGeometry height="76" width="130" x="1855" y="2102" as="geometry" />
+          <mxGeometry height="76" width="130" x="1591.5" y="1708" as="geometry" />
         </mxCell>
         <mxCell id="e_alimenta_a" edge="1" parent="1" source="transcripcion" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;jumpStyle=gap;jumpSize=9;fontSize=14;strokeWidth=2;strokeColor=#000000;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontStyle=1;" target="rel_alimenta" value="(0,1)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_alimenta_b" edge="1" parent="1" source="rel_alimenta" style="edgeStyle=none;endArrow=none;startArrow=none;html=1;jumpStyle=gap;jumpSize=9;fontSize=14;strokeWidth=2;strokeColor=#000000;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontStyle=1;" target="metrica_sesion" value="(0,1)">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_alimenta_b" edge="1" parent="1" source="rel_alimenta" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;jumpStyle=gap;jumpSize=9;fontSize=14;strokeWidth=2;strokeColor=#000000;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontStyle=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="metrica_sesion" value="(0,1)">
+          <mxGeometry relative="1" x="0.0354" as="geometry" />
         </mxCell>
         <mxCell id="rel_det_mul" parent="1" style="shape=rhombus;double=1;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;fillColor=#f7eedb;strokeColor=#916933;strokeWidth=2;fontSize=15;fontStyle=1;" value="Detecta" vertex="1">
           <mxGeometry height="76" width="130" x="2175" y="2612" as="geometry" />
@@ -791,7 +791,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_sustenta" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f7eedb;strokeColor=#916933;strokeWidth=2;fontSize=15;fontStyle=1;" value="Sustenta" vertex="1">
-          <mxGeometry height="76" width="130" x="2255" y="1612" as="geometry" />
+          <mxGeometry height="76" width="130" x="2885" y="1612" as="geometry" />
         </mxCell>
         <mxCell id="e_sustenta_a" edge="1" parent="1" source="transcripcion" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;jumpStyle=gap;jumpSize=9;fontSize=14;strokeWidth=2;strokeColor=#000000;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontStyle=1;" target="rel_sustenta" value="(0,*)">
           <mxGeometry relative="1" x="-0.0534" as="geometry">

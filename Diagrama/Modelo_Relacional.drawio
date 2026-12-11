@@ -1,0 +1,285 @@
+<mxfile host="Electron">
+  <diagram id="iaexpo-mer-2026-tercera-entrega" name="IAExpo - Modelo relacional vigente">
+    <mxGraphModel dx="5243" dy="2232" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="usuario" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;usuario&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_usuario integer&amp;nbsp;&lt;br&gt;nombre varchar(100) NOT NULL&lt;br&gt;apellido varchar(100) NOT NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; correo varchar(254) NOT NULL&lt;br&gt;fecha_nacimiento date NOT NULL&lt;br&gt;contrasena_hash text NOT NULL&lt;br&gt;estado varchar(15) NOT NULL&lt;br&gt;fecha_registro timestamp NOT NULL&lt;br&gt;rol varchar(20) NOT NULL&lt;br&gt;objetivo_personal text NULL" vertex="1">
+          <mxGeometry height="190" width="210" x="170" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="exposicion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;exposicion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_exposicion integer&amp;nbsp;&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_usuario integer NOT NULL&lt;br&gt;titulo varchar(200) NOT NULL&lt;br&gt;descripcion text NULL&lt;br&gt;objetivo text NULL&lt;br&gt;modalidad varchar(10) NOT NULL&lt;br&gt;fecha_creacion timestamp NOT NULL&lt;br&gt;tiempo_objetivo_minutos integer NOT NULL&lt;br&gt;CHECK: Libre exige objetivo NULL; Guiada permite NULL o texto no vacío" vertex="1">
+          <mxGeometry height="170" width="430" x="60" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="sesion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;sesion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_sesion integer identity&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_exposicion integer NOT NULL&lt;br&gt;fecha_inicio timestamp NOT NULL&lt;br&gt;fecha_fin timestamp NULL&lt;br&gt;estado varchar(15) NOT NULL&lt;br&gt;duracion_activa interval NULL&lt;br&gt;tramo_activo_desde timestamp NULL&lt;br&gt;ultima_actividad timestamp NOT NULL&lt;br&gt;id_instancia uuid NULL&lt;br&gt;version bigint NOT NULL&lt;br&gt;duracion_exacta boolean NOT NULL&lt;br&gt;CHECK: estado, fechas, duración y versión consistentes" vertex="1">
+          <mxGeometry height="210" width="310" x="120" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="grabacion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;grabacion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_grabacion integer identity&lt;br&gt;&lt;b&gt;FK + UQ&lt;/b&gt; id_sesion integer NOT NULL&lt;br&gt;ruta_archivo text NOT NULL&lt;br&gt;duracion_segundos double precision NOT NULL&lt;br&gt;fecha_grabacion timestamp NOT NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; (id_grabacion, id_sesion)" vertex="1">
+          <mxGeometry height="130" width="280" x="135" y="1275" as="geometry" />
+        </mxCell>
+        <mxCell id="transcripcion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;transcripcion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_transcripcion integer identity&lt;br&gt;&lt;b&gt;FK &lt;/b&gt;id_sesion integer NOT NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; (id_transcripcion, id_sesion)&lt;br&gt;texto_completo text NOT NULL&lt;br&gt;fecha_transcripcion timestamp NOT NULL&lt;br&gt;&lt;b&gt;FK compuesta&lt;/b&gt; (id_grabacion,id_sesion)&lt;br&gt;audio_sha256 varchar(64) NULL&lt;br&gt;motor varchar(80), idioma varchar(15)&lt;br&gt;modelo varchar(160), estado varchar(20) NOT NULL&lt;br&gt;version bigint NOT NULL&lt;br&gt;duracion_audio_segundos double precision NULL" vertex="1">
+          <mxGeometry height="200" width="330" x="-510" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="segmento_transcripcion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;segmento_transcripcion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK + FK&lt;/b&gt; id_transcripcion integer&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; numero integer&lt;br&gt;texto text NOT NULL&lt;br&gt;inicio_segundos double precision NOT NULL&lt;br&gt;fin_segundos double precision NOT NULL&lt;br&gt;confianza double precision NULL&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; (id_transcripcion, numero)" vertex="1">
+          <mxGeometry height="120" width="290" x="-495" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="analisis_semantico" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;analisis_semantico&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK + FK&lt;/b&gt; id_transcripcion integer&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; huella varchar(64)&lt;br&gt;resultado jsonb NOT NULL (objeto)&lt;br&gt;fecha_analisis timestamptz NOT NULL&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; (id_transcripcion, huella)" vertex="1">
+          <mxGeometry height="110" width="230" x="-910" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="metrica_sesion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;metrica_sesion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_metrica integer&amp;nbsp;&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_sesion integer NOT NULL&amp;nbsp;&lt;br&gt;segundo_inicio, segundo_fin double precision NOT NULL&lt;br&gt;palabras_por_minuto double precision NULL&lt;br&gt;cantidad_palabras, cantidad_muletillas, cantidad_pausas integer NOT NULL&lt;br&gt;duracion_pausas_segundos double precision NOT NULL&lt;br&gt;fecha_registro timestamp NOT NULL&lt;br&gt;&lt;b&gt;FK compuesta nullable&lt;/b&gt; (id_transcripcion,id_sesion)&lt;br&gt;version_transcripcion bigint NULL&lt;br&gt;configuracion_sha256 varchar(64) NULL&lt;br&gt;version_analisis bigint NOT NULL&lt;br&gt;tiene_detalle boolean NOT NULL&lt;br&gt;&lt;b&gt;UQ generada&lt;/b&gt; id_metrica_detalle integer (NULL si no hay detalle)&lt;br&gt;texto_analizado, configuracion_aplicada text NULL&lt;br&gt;es_definitivo, cobertura_completa boolean NULL&lt;br&gt;duracion_sesion_segundos, tiempo_reconocido_segundos double precision NULL&lt;br&gt;palabras_por_minuto_habla double precision NULL&lt;br&gt;palabras_con_tiempo, pausas_normales, pausas_prolongadas integer NULL&lt;br&gt;pausa_maxima_segundos double precision NULL&lt;br&gt;observaciones text NULL&lt;br&gt;&lt;b&gt;UQ parcial&lt;/b&gt; id_sesion cuando id_transcripcion no es NULL" vertex="1">
+          <mxGeometry height="360" width="500" x="-990" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="metrica_muletilla" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;metrica_muletilla&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK + FK&lt;/b&gt; id_metrica&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; numero integer&lt;br&gt;expresion text NOT NULL&lt;br&gt;indice_palabra integer NULL&lt;br&gt;segundo, fin_segundo double precision NULL&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; (id_metrica, numero)" vertex="1">
+          <mxGeometry height="130" width="320" x="-1280" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="metrica_pausa" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;metrica_pausa&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK + FK&lt;/b&gt; id_metrica&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; numero integer&lt;br&gt;inicio_segundos, fin_segundos double precision NOT NULL&lt;br&gt;prolongada boolean NOT NULL&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; (id_metrica, numero)" vertex="1">
+          <mxGeometry height="120" width="330" x="-640" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="rubrica_evaluacion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;rubrica_evaluacion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_rubrica integer identity&lt;br&gt;nombre varchar(150) NOT NULL&lt;br&gt;descripcion text NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; modalidad varchar(10) NOT NULL&lt;br&gt;estado boolean NOT NULL&lt;br&gt;fecha_creacion timestamptz NOT NULL" vertex="1">
+          <mxGeometry height="120" width="240" x="650" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="rubrica_criterio" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;rubrica_criterio&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK + FK&lt;/b&gt; id_rubrica integer&lt;br&gt;&lt;b&gt;PK + UQ&lt;/b&gt; id_criterio integer identity&lt;br&gt;peso numeric(5,2) NOT NULL&lt;br&gt;orden integer NOT NULL&lt;br&gt;nombre varchar(120) NOT NULL&lt;br&gt;descripcion text NULL&lt;br&gt;estado boolean NOT NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; (id_rubrica, orden)&lt;br&gt;&lt;i&gt;PK declarada: (id_rubrica, id_criterio)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="170" width="280" x="1170" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluacion" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;evaluacion&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_evaluacion integer identity&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_sesion integer NOT NULL&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_rubrica integer NOT NULL&lt;br&gt;calificacion_general numeric(5,2) NOT NULL&lt;br&gt;fecha_evaluacion timestamp NOT NULL&lt;br&gt;id_transcripcion_fuente integer NULL (sin FK)&lt;br&gt;version_transcripcion_fuente bigint NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; (id_evaluacion, id_rubrica)" vertex="1">
+          <mxGeometry height="150" width="320" x="610" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="resultado_criterio" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;strokeWidth=1;fillColor=none;fontSize=12;overflow=fill;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;resultado_criterio&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id_resultado_criterio integer identity&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_evaluacion integer NOT NULL&lt;br&gt;id_criterio integer NOT NULL (sin FK)&lt;br&gt;calificacion numeric(5,2) NOT NULL&lt;br&gt;observacion text NULL&lt;br&gt;nombre_criterio varchar(120) NOT NULL&lt;br&gt;descripcion_criterio text NULL&lt;br&gt;peso_criterio numeric(5,2) NOT NULL&lt;br&gt;orden_criterio integer NOT NULL&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; (id_evaluacion, id_criterio)" vertex="1">
+          <mxGeometry height="190" width="300" x="1160" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_usuario_exposicion" edge="1" parent="1" source="usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="exposicion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2" connectable="0" parent="fk_usuario_exposicion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3" connectable="0" parent="fk_usuario_exposicion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_exposicion_sesion" edge="1" parent="1" source="exposicion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="sesion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4" connectable="0" parent="fk_exposicion_sesion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" connectable="0" parent="fk_exposicion_sesion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_sesion_grabacion" edge="1" parent="1" source="sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fillColor=none;" target="grabacion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6" connectable="0" parent="fk_sesion_grabacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" connectable="0" parent="fk_sesion_grabacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_sesion_transcripcion" edge="1" parent="1" source="sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERmandOne;endFill=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=-0.002;exitY=0.289;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=none;" target="transcripcion" value="">
+          <mxGeometry relative="1" x="0.0176" as="geometry">
+            <Array as="points">
+              <mxPoint x="-70" y="949.8" />
+              <mxPoint x="-70" y="680" />
+            </Array>
+            <mxPoint x="70" y="950" as="sourcePoint" />
+            <mxPoint x="-170" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" connectable="0" parent="fk_sesion_transcripcion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" connectable="0" parent="fk_sesion_transcripcion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_grabacion_transcripcion" edge="1" parent="1" source="grabacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToOne;endFill=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fillColor=none;" target="transcripcion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" connectable="0" parent="fk_grabacion_transcripcion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" connectable="0" parent="fk_grabacion_transcripcion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_transcripcion_segmento" edge="1" parent="1" source="transcripcion" style="rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="segmento_transcripcion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" connectable="0" parent="fk_transcripcion_segmento" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" connectable="0" parent="fk_transcripcion_segmento" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_transcripcion_analisis" edge="1" parent="1" source="transcripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="analisis_semantico" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" connectable="0" parent="fk_transcripcion_analisis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" connectable="0" parent="fk_transcripcion_analisis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_sesion_metrica" edge="1" parent="1" source="sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;fillColor=none;" target="metrica_sesion" value="">
+          <mxGeometry relative="1" x="0.1465" as="geometry" />
+        </mxCell>
+        <mxCell id="16" connectable="0" parent="fk_sesion_metrica" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" connectable="0" parent="fk_sesion_metrica" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_transcripcion_metrica" edge="1" parent="1" source="transcripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToOne;endFill=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=1;exitDx=0;exitDy=0;fillColor=none;" target="metrica_sesion" value="">
+          <mxGeometry relative="1" x="-0.4219" as="geometry" />
+        </mxCell>
+        <mxCell id="18" connectable="0" parent="fk_transcripcion_metrica" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" connectable="0" parent="fk_transcripcion_metrica" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_metrica_muletilla" edge="1" parent="1" source="metrica_sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.374;exitY=1.005;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=none;" target="metrica_muletilla" value="">
+          <mxGeometry relative="1" x="-0.1489" as="geometry" />
+        </mxCell>
+        <mxCell id="20" connectable="0" parent="fk_metrica_muletilla" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" connectable="0" parent="fk_metrica_muletilla" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_metrica_pausa" edge="1" parent="1" source="metrica_sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.618;exitY=0.991;exitDx=0;exitDy=0;exitPerimeter=0;fillColor=none;" target="metrica_pausa" value="">
+          <mxGeometry relative="1" x="-0.1961" as="geometry" />
+        </mxCell>
+        <mxCell id="22" connectable="0" parent="fk_metrica_pausa" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;labelBackgroundColor=none;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint x="11" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" connectable="0" parent="fk_metrica_pausa" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_rubrica_criterio" edge="1" parent="1" source="rubrica_evaluacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="rubrica_criterio" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" connectable="0" parent="fk_rubrica_criterio" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" connectable="0" parent="fk_rubrica_criterio" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b style=&quot;&quot;&gt;1&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_sesion_evaluacion" edge="1" parent="1" source="sesion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="evaluacion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" connectable="0" parent="fk_sesion_evaluacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" connectable="0" parent="fk_sesion_evaluacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_rubrica_evaluacion" edge="1" parent="1" source="rubrica_evaluacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="evaluacion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" connectable="0" parent="fk_rubrica_evaluacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" connectable="0" parent="fk_rubrica_evaluacion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_evaluacion_resultado" edge="1" parent="1" source="evaluacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="resultado_criterio" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="30" connectable="0" parent="fk_evaluacion_resultado" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" connectable="0" parent="fk_evaluacion_resultado" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="trigger_criterio_resultado" edge="1" parent="1" source="rubrica_criterio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=gap;jumpSize=8;html=1;labelBackgroundColor=#ffffff;fontSize=10;strokeWidth=2;dashed=1;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;fillColor=none;" target="resultado_criterio" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" connectable="0" parent="trigger_criterio_resultado" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" connectable="0" parent="trigger_criterio_resultado" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_transcripcion_evaluacion_fuente" edge="1" parent="1" source="transcripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;dashed=1;startArrow=ERzeroToMany;startFill=0;endArrow=ERzeroToOne;endFill=0;fillColor=none;" target="evaluacion" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-345" y="1200" />
+              <mxPoint x="770" y="1200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" connectable="0" parent="fk_transcripcion_evaluacion_fuente" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" connectable="0" parent="fk_transcripcion_evaluacion_fuente" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=13;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
